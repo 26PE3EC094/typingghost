@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { COURSE_STAGES, LESSONS } from "@/lib/typing-content";
 import { cn } from "@/lib/utils";
 
@@ -7,6 +8,12 @@ type Props = { completed: string[]; inProgress?: string[]; currentId?: string; c
 
 export default function CourseSidebar({ completed, inProgress = [], currentId, className }: Props) {
   const done = completed.length;
+  const activeLinkRef = useRef<HTMLAnchorElement | null>(null);
+
+  useEffect(() => {
+    if (currentId) activeLinkRef.current?.scrollIntoView({ block: "nearest" });
+  }, [currentId]);
+
   return (
     <nav aria-label="Course path" className={cn("panel p-3", className)}>
       <div className="px-2 pt-1 pb-3">
@@ -45,6 +52,9 @@ export default function CourseSidebar({ completed, inProgress = [], currentId, c
                   <Link
                     to="/learn/$lessonId"
                     params={{ lessonId: lesson.id }}
+                    ref={(element) => {
+                      if (isCurrent) activeLinkRef.current = element;
+                    }}
                     aria-current={isCurrent ? "page" : undefined}
                     className={cn(
                       "flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",

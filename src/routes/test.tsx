@@ -321,12 +321,12 @@ function TestPage() {
               target={target}
               session={session}
               size="lg"
-              windowSize={duration === "60" ? 240 : undefined}
-              hint={
-                duration === "60"
-                  ? "Type continuously until the timer ends · Backspace corrects the last character"
-                  : undefined
-              }
+              {...(duration === "60"
+                ? {
+                    windowSize: 240,
+                    hint: "Type continuously until the timer ends · Backspace corrects the last character",
+                  }
+                : {})}
             />
           </>
         )}

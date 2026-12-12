@@ -35,7 +35,7 @@ function LearnIndex() {
           inProgress={LESSONS.filter(
             (lesson) => lessonStatus(profile, lesson.id) === "in-progress",
           ).map((lesson) => lesson.id)}
-          className="hidden self-start lg:sticky lg:top-24 lg:block"
+          className="hidden max-h-[calc(100dvh-7rem)] self-start overflow-y-auto lg:sticky lg:top-24 lg:block"
         />
         <div>
           <p className="text-sm font-medium text-primary">Learn</p>

@@ -354,7 +354,7 @@ function LessonExperience({ lesson }: { lesson: Lesson }) {
                 target={activity.text}
                 session={session}
                 size="lg"
-                groupSize={activity.groupSize}
+                {...(activity.groupSize !== undefined ? { groupSize: activity.groupSize } : {})}
               />
 
               {settings.showKeyboard ? (
