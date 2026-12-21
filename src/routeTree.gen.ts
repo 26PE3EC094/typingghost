@@ -13,9 +13,11 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ChallengesRouteImport } from './routes/challenges'
 import { Route as DrillsRouteImport } from './routes/drills'
 import { Route as GamesRouteImport } from './routes/games'
+import { Route as PlansRouteImport } from './routes/plans'
 import { Route as PracticeRouteImport } from './routes/practice'
 import { Route as ProgressRouteImport } from './routes/progress'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as StudioRouteImport } from './routes/studio'
 import { Route as TestRouteImport } from './routes/test'
 import { Route as IndexIndexRouteImport } from './routes/index/index'
 import { Route as LearnIndexRouteImport } from './routes/learn.index'
@@ -41,6 +43,11 @@ const GamesRoute = GamesRouteImport.update({
   path: '/games',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlansRoute = PlansRouteImport.update({
+  id: '/plans',
+  path: '/plans',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PracticeRoute = PracticeRouteImport.update({
   id: '/practice',
   path: '/practice',
@@ -54,6 +61,11 @@ const ProgressRoute = ProgressRouteImport.update({
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudioRoute = StudioRouteImport.update({
+  id: '/studio',
+  path: '/studio',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TestRoute = TestRouteImport.update({
@@ -82,9 +94,11 @@ export interface FileRoutesByFullPath {
   '/challenges': typeof ChallengesRoute
   '/drills': typeof DrillsRoute
   '/games': typeof GamesRoute
+  '/plans': typeof PlansRoute
   '/practice': typeof PracticeRoute
   '/progress': typeof ProgressRoute
   '/settings': typeof SettingsRoute
+  '/studio': typeof StudioRoute
   '/test': typeof TestRoute
   '/learn/$lessonId': typeof LearnLessonIdRoute
   '/index/': typeof IndexIndexRoute
@@ -95,9 +109,11 @@ export interface FileRoutesByTo {
   '/challenges': typeof ChallengesRoute
   '/drills': typeof DrillsRoute
   '/games': typeof GamesRoute
+  '/plans': typeof PlansRoute
   '/practice': typeof PracticeRoute
   '/progress': typeof ProgressRoute
   '/settings': typeof SettingsRoute
+  '/studio': typeof StudioRoute
   '/test': typeof TestRoute
   '/learn/$lessonId': typeof LearnLessonIdRoute
   '/index': typeof IndexIndexRoute
@@ -109,9 +125,11 @@ export interface FileRoutesById {
   '/challenges': typeof ChallengesRoute
   '/drills': typeof DrillsRoute
   '/games': typeof GamesRoute
+  '/plans': typeof PlansRoute
   '/practice': typeof PracticeRoute
   '/progress': typeof ProgressRoute
   '/settings': typeof SettingsRoute
+  '/studio': typeof StudioRoute
   '/test': typeof TestRoute
   '/learn/$lessonId': typeof LearnLessonIdRoute
   '/index/': typeof IndexIndexRoute
@@ -124,9 +142,11 @@ export interface FileRouteTypes {
     | '/challenges'
     | '/drills'
     | '/games'
+    | '/plans'
     | '/practice'
     | '/progress'
     | '/settings'
+    | '/studio'
     | '/test'
     | '/learn/$lessonId'
     | '/index/'
@@ -137,9 +157,11 @@ export interface FileRouteTypes {
     | '/challenges'
     | '/drills'
     | '/games'
+    | '/plans'
     | '/practice'
     | '/progress'
     | '/settings'
+    | '/studio'
     | '/test'
     | '/learn/$lessonId'
     | '/index'
@@ -150,9 +172,11 @@ export interface FileRouteTypes {
     | '/challenges'
     | '/drills'
     | '/games'
+    | '/plans'
     | '/practice'
     | '/progress'
     | '/settings'
+    | '/studio'
     | '/test'
     | '/learn/$lessonId'
     | '/index/'
@@ -164,9 +188,11 @@ export interface RootRouteChildren {
   ChallengesRoute: typeof ChallengesRoute
   DrillsRoute: typeof DrillsRoute
   GamesRoute: typeof GamesRoute
+  PlansRoute: typeof PlansRoute
   PracticeRoute: typeof PracticeRoute
   ProgressRoute: typeof ProgressRoute
   SettingsRoute: typeof SettingsRoute
+  StudioRoute: typeof StudioRoute
   TestRoute: typeof TestRoute
   LearnLessonIdRoute: typeof LearnLessonIdRoute
   IndexIndexRoute: typeof IndexIndexRoute
@@ -203,6 +229,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GamesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/plans': {
+      id: '/plans'
+      path: '/plans'
+      fullPath: '/plans'
+      preLoaderRoute: typeof PlansRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/practice': {
       id: '/practice'
       path: '/practice'
@@ -222,6 +255,13 @@ declare module '@tanstack/react-router' {
       path: '/settings'
       fullPath: '/settings'
       preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/studio': {
+      id: '/studio'
+      path: '/studio'
+      fullPath: '/studio'
+      preLoaderRoute: typeof StudioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/test': {
@@ -260,9 +300,11 @@ const rootRouteChildren: RootRouteChildren = {
   ChallengesRoute: ChallengesRoute,
   DrillsRoute: DrillsRoute,
   GamesRoute: GamesRoute,
+  PlansRoute: PlansRoute,
   PracticeRoute: PracticeRoute,
   ProgressRoute: ProgressRoute,
   SettingsRoute: SettingsRoute,
+  StudioRoute: StudioRoute,
   TestRoute: TestRoute,
   LearnLessonIdRoute: LearnLessonIdRoute,
   IndexIndexRoute: IndexIndexRoute,

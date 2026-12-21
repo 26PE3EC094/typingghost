@@ -62,9 +62,7 @@ export default function TypingSurface({
     windowSize && chars.length > windowSize
       ? Math.max(0, Math.min(chars.length - windowSize, typed.length - Math.floor(windowSize / 4)))
       : 0;
-  const visibleChars = windowSize
-    ? chars.slice(visibleStart, visibleStart + windowSize)
-    : chars;
+  const visibleChars = windowSize ? chars.slice(visibleStart, visibleStart + windowSize) : chars;
 
   // If focus drifted to the page or a button (e.g. after clicking the visual guide), a
   // keystroke re-focuses the typing area and still counts.

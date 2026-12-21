@@ -1,3 +1,5 @@
+import { LESSON_PRACTICE } from "./lesson-practice.ts";
+
 export type LessonStage =
   | "Setup and home row"
   | "Top-row reaches"
@@ -233,7 +235,8 @@ const definitions: LessonDefinition[] = [
     finger: "Left pinky Q · left ring W",
     drill:
       "aq sw qa ws aq sw wa sa aqua square quake quash was we well will wish wall walk ward wale aq sw qa ws aqua square quake quash was we well will wish wall walk ward wale",
-    transfer: "was it a quake as we walk a wall we wish a well was it a quash as she walks a wall we walk a quiet way we write a quiet rule we walk well as we wish",
+    transfer:
+      "was it a quake as we walk a wall we wish a well was it a quash as she walks a wall we walk a quiet way we write a quiet rule we walk well as we wish",
     goalAccuracy: 90,
   },
   {
@@ -313,12 +316,12 @@ const definitions: LessonDefinition[] = [
     id: "lower-nm",
     stage: "Bottom-row reaches",
     title: "N and M",
-    description: "Reach down from the right index and middle fingers to N and M.",
-    tip: "Right index covers N; right middle covers M. Return to J and K.",
+    description: "Reach down with the right index finger for N and M, then return to J.",
+    tip: "Right index reaches N and M from J. Return to J after each reach.",
     targetKeys: ["n", "m"],
-    finger: "Right index N · middle M",
+    finger: "Right index N and M",
     drill:
-      "jn km mn nm jn km nmk mnj nmn mnm man men name nine mine mane many mean manner mum numb nun mimic minim rum jn km mn nm jn km nmk mnj nmn mnm man men name nine mine mane many mean manner mum numb nun mimic minim rum",
+      "jn jm mn nm jn jm nmk mnj nmn mnm man men name nine mine mane many mean manner mum numb nun mimic minim rum jn jm mn nm jn jm nmk mnj nmn mnm man men name nine mine mane many mean manner mum numb nun mimic minim rum",
     transfer:
       "many men make a new name nine mimics can mean a mane a mum made nine names and a mean man ran a mum made nine names",
     goalAccuracy: 91,
@@ -332,7 +335,7 @@ const definitions: LessonDefinition[] = [
     targetKeys: ["z", "x", "c", "v", "b", "n", "m"],
     finger: "All fingers by bottom-row zone",
     drill:
-      "az sx dc fv fb jn km zx cv bn mx cxb nmb azx sxc dcf vfb jnb kmx zero axis taxi exit civic vice verb cover curve brave boxer brick man men name nine mine many manner mum numb mimic minim rum az sx dc fv fb jn km zx cv bn mx cxb nmb azx sxc dcf vfb jnb kmx",
+      "az sx dc fv fb jn jm zx cv bn mx cxb nmb azx sxc dcf vfb jnb jmx zero axis taxi exit civic vice verb cover curve brave boxer brick man men name nine mine many manner mum numb mimic minim rum az sx dc fv fb jn jm zx cv bn mx cxb nmb azx sxc dcf vfb jnb jmx",
     transfer:
       "move a brave hand back to home the man made a brave box of zesty mince mix max box van can cab ban name move a brave hand back to home",
     goalAccuracy: 92,
@@ -559,9 +562,9 @@ const definitions: LessonDefinition[] = [
     stage: "Capitals and punctuation",
     title: "Questions, Exclamations and Apostrophes",
     description: "Add question marks, exclamation points, and apostrophes to expressive sentences.",
-    tip: "On US QWERTY, ? and ! use Shift with their keys; apostrophe is typed with the right pinky.",
+    tip: "Use left Shift with right pinky slash for ? and right Shift with left pinky 1 for !. Apostrophe uses the right pinky without Shift.",
     targetKeys: ["?", "!", "'", "shift"],
-    finger: "Right pinky for apostrophe and ? · Shift with opposite hand",
+    finger: "Right pinky apostrophe and slash · left pinky 1 · opposite pinky Shift",
     drill:
       "is it ready? yes! it is don't stop! can we go? wait! why not? it's fine! who's there? what's next? keep it up! is it ready? yes! it is don't stop! can we go? wait! why not? it's fine! who's there? what's next? keep it up!",
     transfer:
@@ -580,7 +583,7 @@ const definitions: LessonDefinition[] = [
     drill:
       '; - ; - : "go"; "wait" well-timed; well-kept; "up"; "in" note: "rest"; pause: "begin"; rule: "type, then check" well-timed; well-kept; "up"; "in" note: "rest"; pause: "begin"',
     transfer:
-      "Maya said, \"Take a well-timed break; then begin.\" The rule is simple: type, check, and reset; \"slow is smooth,\" she wrote. A well-kept rule: rest, then begin. Use one rule: \"pause; check, then begin.\" A well-timed reset makes a steady line. Type the line, read it, and try again.",
+      'Maya said, "Take a well-timed break; then begin." The rule is simple: type, check, and reset; "slow is smooth," she wrote. A well-kept rule: rest, then begin. Use one rule: "pause; check, then begin." A well-timed reset makes a steady line. Type the line, read it, and try again.',
     goalAccuracy: 93,
   },
   {
@@ -594,7 +597,7 @@ const definitions: LessonDefinition[] = [
     drill:
       "Ready, set; breathe. Is it steady? Yes! Don't look down; read ahead. Check: is the wrist loose? Good. One more: type, pause, reset. Is it steady? Yes! Don't look down; read ahead. Check: is the wrist loose? Good.",
     transfer:
-      "\"It's a calm, well-paced lesson,\" Maya said. Ravi asked, \"Can we pause, breathe, and begin again?\" Yes - a short note, a long habit; type it, check it, and keep going. and reset then read ahead calmly",
+      '"It\'s a calm, well-paced lesson," Maya said. Ravi asked, "Can we pause, breathe, and begin again?" Yes - a short note, a long habit; type it, check it, and keep going. and reset then read ahead calmly',
     goalAccuracy: 94,
   },
   {
@@ -608,7 +611,7 @@ const definitions: LessonDefinition[] = [
     drill:
       "Can a clear sentence stay calm? Yes, it can! Don't rush; read ahead. Check the wrist: loose. Begin: \"The note is ready.\" Wait - it's not; type on. Can a clear sentence stay calm? Yes, it can! Don't rush; read ahead.",
     transfer:
-      "Ravi asked, \"Can we pause, breathe, and begin again?\" Maya wrote: \"Yes - a calm, well-timed note; a clear sentence; a steady hand.\" Can a clear sentence stay calm? Yes, it can! and reset",
+      'Ravi asked, "Can we pause, breathe, and begin again?" Maya wrote: "Yes - a calm, well-timed note; a clear sentence; a steady hand." Can a clear sentence stay calm? Yes, it can! and reset',
     review: "Repeat a punctuation sequence that felt unfamiliar at an easy pace.",
     goalAccuracy: 94,
   },
@@ -660,9 +663,10 @@ const definitions: LessonDefinition[] = [
     stage: "Numbers and symbols",
     title: "Dates, Times, Decimals and Money",
     description: "Type everyday numbers in dates, times, decimal amounts, and prices.",
-    tip: "On US QWERTY, slash and question mark share the right pinky key; use Shift for the question mark.",
-    targetKeys: ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "/", ".", ":"],
-    finger: "Number-row zones · right pinky slash · right pinky colon with Shift",
+    tip: "Use the right pinky for slash and semicolon, the right ring for period, the left pinky on Shift for colon, and the right pinky on Shift for dollar on 4.",
+    targetKeys: ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "/", ".", ":", "$"],
+    finger:
+      "Number-row zones · right pinky slash and semicolon · right ring period · opposite Shift for colon and dollar",
     drill:
       "05/17 9:30 3.50 12.75 1/2 3/4 7:45 10:30 2.99 0.75 12/25 6:00 1.25 8.50 45.10 99.99 50/50 24/7 3:15 9.99 05/17 9:30 3.50 12.75 1/2 3/4 7:45 10:30 2.99 0.75 12/25 6:00",
     transfer:
@@ -688,13 +692,13 @@ const definitions: LessonDefinition[] = [
     stage: "Numbers and symbols",
     title: "Emails, Web Addresses and Simple Code",
     description: "Use familiar letters, numbers, and symbols in practical digital text.",
-    tip: "Type each segment deliberately; reset your hands after an @, slash, or underscore.",
+    tip: "Use right Shift for @ on 2. Use left Shift for underscore, colon, double quotes and parentheses. Hyphen and slash use the right pinky without Shift.",
     targetKeys: ["@", ".", "/", "_", "-", ":", "shift"],
-    finger: "Mixed · opposite pinky Shift for shifted symbols",
+    finger: "Left ring @ · right pinky colon, slash, hyphen and underscore · opposite-hand Shift",
     drill:
       "maya@example.com example.com https://example.com/course-part-1 first_last@site.org file_2.txt 2026/04/19 8:30 http://a.io x_y-z@web.com /docs /help 12:00 maya@example.com example.com first_last@site.org file_2.txt 2026/04/19 8:30",
     transfer:
-      "https://example.com/course-part-1 has 12 lessons. Write to first_last@site.org before 8:30. Open /docs, then /help; save notes to file_2.txt. Check 2026/04/19 at 12:00. maya@example.com hello@example.com first_last@site.org Open https://example.com/course-part-1 and read /docs/file_2.txt A simple code line is console.log(\"score\") Use first_last as a name and file_2.txt as a saved note At 8:30, save notes on /help and /docs Check https://example.com at 12:00 for a clear route",
+      'https://example.com/course-part-1 has 12 lessons. Write to first_last@site.org before 8:30. Open /docs, then /help; save notes to file_2.txt. Check 2026/04/19 at 12:00. maya@example.com hello@example.com first_last@site.org Open https://example.com/course-part-1 and read /docs/file_2.txt A simple code line is console.log("score") Use first_last as a name and file_2.txt as a saved note At 8:30, save notes on /help and /docs Check https://example.com at 12:00 for a clear route',
     goalAccuracy: 91,
   },
 
@@ -822,53 +826,42 @@ const definitions: LessonDefinition[] = [
   },
 ];
 
-function makeWarmup(keys: string[], drill: string): string {
-  const printable = keys.filter((key) => key.length === 1 && key !== " ");
-  if (!printable.length) return drill.split(/\s+/).slice(0, 5).join(" ");
-  const pattern = printable.join("");
-  return pattern + printable.slice().reverse().join("") + printable.join("");
-}
-
 function makeActivities(definition: LessonDefinition): LessonActivity[] {
   const keys = definition.targetKeys.filter((key) => key !== "all" && key !== "shift");
-  const patternOnly = [
-    "first-keystrokes",
-    "home-row",
-    "left-home-row",
-    "right-home-row",
-  ].includes(definition.id);
-  const groupSize = patternOnly ? 2 : undefined;
-  const patternDisplay = groupSize ? { groupSize } : {};
+  const practice = LESSON_PRACTICE[definition.id];
+  if (!practice) throw new Error("Missing practice for " + definition.id);
+  const patterns = Boolean(practice.groupSize);
+  const groupSize = practice.groupSize ? { groupSize: practice.groupSize } : {};
   const activities: LessonActivity[] = [
     {
       id: definition.id + "-warmup",
       kind: "warmup",
-      instruction: patternOnly
-        ? "Touch each key lightly. Visual gaps separate patterns; they are not Space keystrokes."
-        : "Get comfortable with the focus keys. Keep each movement light and return to home position.",
-      text: makeWarmup(keys, definition.drill),
+      instruction: patterns
+        ? "Type the pairs shown. Visual gaps separate pairs and do not require Space."
+        : "Read the cue, then type the short patterns or words with relaxed hands.",
+      text: practice.warmup,
       focusKeys: keys,
-      ...patternDisplay,
+      ...groupSize,
     },
     {
       id: definition.id + "-drill",
       kind: "drill",
-      instruction: patternOnly
-        ? "Type each two-key pattern steadily. Visual gaps are only guides; do not press Space."
-        : "Practise the focused pattern at a steady pace. Accuracy and comfort come first.",
-      text: definition.drill,
+      instruction: patterns
+        ? "Type each pair lightly, returning to home position. Do not type the visual gaps."
+        : "Practise the focused words and combinations. Pause and reset your hands whenever useful.",
+      text: practice.drill,
       focusKeys: keys,
-      ...patternDisplay,
+      ...groupSize,
     },
     {
       id: definition.id + "-transfer",
       kind: "transfer",
-      instruction: patternOnly
-        ? "Apply the key movements across the pattern set. Visual gaps do not require Space."
-        : "Apply the skill in useful words, a sentence, or a passage.",
-      text: definition.transfer,
+      instruction: patterns
+        ? "Apply the movement across the final pairs. Visual gaps do not require Space."
+        : "Apply the movement in this passage at a comfortable pace.",
+      text: practice.transfer,
       focusKeys: keys,
-      ...patternDisplay,
+      ...groupSize,
     },
   ];
   if (definition.review) {
@@ -876,8 +869,9 @@ function makeActivities(definition: LessonDefinition): LessonActivity[] {
       id: definition.id + "-review",
       kind: "review",
       instruction: definition.review,
-      text: definition.drill + " " + definition.transfer,
+      text: practice.drill,
       focusKeys: keys,
+      ...groupSize,
     });
   }
   return activities;

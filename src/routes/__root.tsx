@@ -9,7 +9,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
-import { Settings as SettingsIcon } from "lucide-react";
+import { Menu, Settings as SettingsIcon } from "lucide-react";
 import { useApplySettings } from "../lib/settings";
 import { Button } from "@/components/ui/button";
 
@@ -79,20 +79,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "TypingGhost — Learn Touch Typing, Free" },
+      { title: "TypingGhost - Improve Your Typing" },
       { name: "google-site-verification", content: "jUAwzNBdTQAHPq79X8-72UbziLedfq78SrdIA5xVPsQ" },
       {
         name: "description",
         content:
           "A calm, free touch typing course with unlimited practice, typing tests, games and honest progress tracking.",
       },
-      { property: "og:title", content: "TypingGhost — Learn Touch Typing, Free" },
+      { property: "og:title", content: "TypingGhost - Improve Your Typing" },
       {
         property: "og:description",
         content: "Learn, practise, test and improve your typing — no time limits, no sign-up.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "TypingGhost - Improve Your Typing" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -127,11 +128,13 @@ function RootShell({ children }: { children: ReactNode }) {
 
 const NAV = [
   { to: "/learn", label: "Learn" },
+  { to: "/studio", label: "Studio" },
   { to: "/practice", label: "Practice" },
   { to: "/test", label: "Test" },
   { to: "/games", label: "Games" },
   { to: "/challenges", label: "Challenges" },
   { to: "/progress", label: "Progress" },
+  { to: "/plans", label: "Plans" },
 ] as const;
 
 function SiteHeader() {
@@ -159,10 +162,7 @@ function SiteHeader() {
             <SettingsIcon className="size-4" aria-hidden="true" />
           </Link>
         </div>
-        <nav
-          aria-label="Main"
-          className="order-last col-span-2 -mx-1 flex min-w-0 w-full items-center gap-0.5 overflow-x-auto sm:order-2 sm:w-auto"
-        >
+        <nav aria-label="Main" className="order-2 hidden min-w-0 items-center gap-0.5 lg:flex">
           {NAV.map((item) => (
             <Link
               key={item.to}
@@ -174,6 +174,30 @@ function SiteHeader() {
             </Link>
           ))}
         </nav>
+        <details className="relative order-last col-span-2 lg:hidden">
+          <summary className="flex cursor-pointer list-none items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium focus-visible:ring-2 focus-visible:ring-ring">
+            <Menu className="size-4" aria-hidden="true" /> Browse
+          </summary>
+          <nav
+            aria-label="Browse sections"
+            className="absolute top-full left-0 z-50 mt-1 grid w-full min-w-48 gap-1 rounded-xl border border-border bg-background p-2 shadow-lg sm:right-0 sm:left-auto sm:w-56"
+            onClick={(event) => {
+              if ((event.target as HTMLElement).closest("a"))
+                event.currentTarget.closest("details")?.removeAttribute("open");
+            }}
+          >
+            {NAV.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className="rounded-lg px-3 py-2 text-sm hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring"
+                activeProps={{ className: "bg-secondary font-semibold" }}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        </details>
       </div>
     </header>
   );

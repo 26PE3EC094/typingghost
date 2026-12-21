@@ -5,7 +5,7 @@ import StatTile from "@/components/StatTile";
 import Sparkline from "@/components/Sparkline";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { Copy, Download } from "lucide-react";
+import { Copy, Download, Share2 } from "lucide-react";
 
 type Props = {
   title: string;
@@ -53,6 +53,25 @@ export default function ResultsPanel({
       setShareStatus("Result copied.");
     } catch {
       setShareStatus("Copying is unavailable in this browser.");
+    }
+  };
+
+  const shareResult = async () => {
+    const url = window.location.origin + "/test";
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: "TypingGhost result", text: shareText, url });
+        setShareStatus("Result shared.");
+      } else if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(shareText + " · " + url);
+        setShareStatus("Result and practice link copied.");
+      } else {
+        setShareStatus("Sharing is unavailable in this browser.");
+      }
+    } catch (error) {
+      if (!(error instanceof Error && error.name === "AbortError")) {
+        setShareStatus("Sharing is unavailable in this browser.");
+      }
     }
   };
 
@@ -112,6 +131,9 @@ export default function ResultsPanel({
       <div className="flex flex-wrap items-center gap-2">
         <Button type="button" variant="outline" size="sm" onClick={copyResult}>
           <Copy aria-hidden="true" /> Copy result
+        </Button>
+        <Button type="button" variant="outline" size="sm" onClick={shareResult}>
+          <Share2 aria-hidden="true" /> Share result
         </Button>
         <Button type="button" variant="outline" size="sm" onClick={downloadResultCard}>
           <Download aria-hidden="true" /> Download card
