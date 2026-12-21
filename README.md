@@ -17,6 +17,7 @@ TypingGhost is a local-first typing coach for learning touch typing through guid
 ## What you can do
 
 - **Learn:** build from foundational keys toward numbers and symbols with visual finger guidance.
+- **Studio:** practise code, AI prompts, work messages and personal weak keys in short guided sessions.
 - **Practice:** focus on weak keys and mistakes from earlier sessions.
 - **Test:** review speed, accuracy, and character-level results without a countdown.
 - **Play:** sharpen skills with Word Ladder, Clean Streak, and Key Hunt.
@@ -42,10 +43,12 @@ Open the local URL printed by the development server.
 | --- | --- |
 | `bun run dev` | Start the local development server. |
 | `bun run lint` | Run ESLint. |
+| `bun run test` | Run the automated tests, including lesson volume and key progression. |
+| `bun run typecheck` | Check TypeScript types. |
 | `bun run build` | Create a production build. |
 | `bun run preview` | Preview a build locally. |
 
-A `test` script is not defined yet. Check the [roadmap](roadmap.md) for current quality and verification work.
+The first four lessons use 30 fixed key-pair patterns each. Lessons 5–50 contain at least 75 typed words each across warm-ups, drills and applied practice. See the [roadmap](roadmap.md) for launch priorities and proposed pricing.
 
 ## Built with
 

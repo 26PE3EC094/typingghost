@@ -4,6 +4,7 @@ import CourseSidebar from "@/components/CourseSidebar";
 import { Button } from "@/components/ui/button";
 import { useProfile } from "@/hooks/useProfile";
 import { lessonStatus, nextLesson, weakestKeys } from "@/lib/profile";
+import { reviewSuggestions } from "@/lib/learning-path";
 import { pageHead } from "@/lib/seo";
 import { COURSE_STAGES, LESSONS } from "@/lib/typing-content";
 import { cn } from "@/lib/utils";
@@ -62,6 +63,31 @@ function LearnIndex() {
             </Button>
           </div>
 
+          {ready && reviewSuggestions(profile).length > 0 ? (
+            <aside className="panel mt-8 space-y-3 p-5" aria-labelledby="review-heading">
+              <h2 id="review-heading" className="font-display text-xl font-semibold">
+                Optional refreshers
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                Revisit completed lessons after one, three or seven days. Suggestions never block
+                the next lesson.
+              </p>
+              <ul className="space-y-2">
+                {reviewSuggestions(profile).map(({ lesson, interval, due, relevant }) => (
+                  <li key={lesson.id}>
+                    <Link
+                      to="/learn/$lessonId"
+                      params={{ lessonId: lesson.id }}
+                      className="text-sm text-primary underline"
+                    >
+                      {lesson.title} · {due ? "Ready to review" : interval + "-day refresher"}
+                      {relevant ? " · includes a focus key" : ""}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          ) : null}
           <div className="mt-10 space-y-10">
             {COURSE_STAGES.map(({ title: stage, description, lessonCount }) => (
               <section key={stage} aria-labelledby={`stage-${stage}`}>

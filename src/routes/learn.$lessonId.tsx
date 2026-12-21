@@ -2,6 +2,8 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Repeat, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
+import LessonReflection from "@/components/LessonReflection";
+import { personalPractice } from "@/lib/learning-path";
 import CourseSidebar from "@/components/CourseSidebar";
 import KeyboardHandsGuide from "@/components/KeyboardHandsGuide";
 import ResultsPanel from "@/components/ResultsPanel";
@@ -86,6 +88,13 @@ function LessonExperience({ lesson }: { lesson: Lesson }) {
   }, [ready, savedActivityCount, lesson.id, lesson.activities.length]);
 
   const activity = lesson.activities[activityIndex] ?? lesson.activities[0]!;
+  const [personalTarget, setPersonalTarget] = useState(() => personalPractice(profile));
+  const personalInitialized = useRef(false);
+  useEffect(() => {
+    if (!ready || personalInitialized.current) return;
+    personalInitialized.current = true;
+    setPersonalTarget(personalPractice(profile));
+  }, [ready, profile]);
   const isFinalActivity = activityIndex === lesson.activities.length - 1;
   const activityKeys = activity.focusKeys ?? lesson.targetKeys;
   const index = LESSONS.findIndex((item) => item.id === lesson.id);
@@ -93,8 +102,14 @@ function LessonExperience({ lesson }: { lesson: Lesson }) {
   const previous = index > 0 ? LESSONS[index - 1] : undefined;
   const completedBefore = profile.completedLessons.includes(lesson.id);
 
+  const activityText =
+    lesson.id === "accuracy-loop" && personalTarget.hasHistory && activity.kind === "warmup"
+      ? personalTarget.warmup + " " + activity.text
+      : lesson.id === "accuracy-loop" && personalTarget.hasHistory && activity.kind === "drill"
+        ? personalTarget.drill + " " + activity.text
+        : activity.text;
   const session = useTypingSession({
-    target: drillText ?? activity.text,
+    target: drillText ?? activityText,
     onComplete: (run) => {
       if (drillText) {
         // Every drill word without a failed attempt was typed cleanly; clean
@@ -281,11 +296,23 @@ function LessonExperience({ lesson }: { lesson: Lesson }) {
                 {activity.kind} · activity {activityIndex + 1} of {lesson.activities.length}
               </p>
               <p className="mt-1 text-sm">{activity.instruction}</p>
+              {lesson.id === "accuracy-loop" && activity.kind === "warmup" ? (
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {personalTarget.hasHistory
+                    ? "Focus keys from your saved history " +
+                      personalTarget.focus.join(" ").toUpperCase()
+                    : "No weak-key history yet. Use this general warm-up."}
+                </p>
+              ) : null}
               <p className="mt-2 text-sm text-muted-foreground">
                 Accuracy is supportive feedback; speed never blocks progress.
               </p>
             </div>
           </header>
+
+          {lesson.id === "final-transfer-challenge" && result && isFinalActivity ? (
+            <LessonReflection />
+          ) : null}
 
           {drillText ? (
             <section className="panel space-y-4 p-5" aria-labelledby="drill-title">
@@ -351,7 +378,7 @@ function LessonExperience({ lesson }: { lesson: Lesson }) {
               </div>
 
               <TypingSurface
-                target={activity.text}
+                target={activityText}
                 session={session}
                 size="lg"
                 {...(activity.groupSize !== undefined ? { groupSize: activity.groupSize } : {})}
@@ -392,7 +419,7 @@ function LessonExperience({ lesson }: { lesson: Lesson }) {
               stats={session.stats}
               samples={session.samples}
               errors={session.errors}
-              target={activity.text}
+              target={activityText}
               typed={session.value}
               verdict={verdict}
               actions={
